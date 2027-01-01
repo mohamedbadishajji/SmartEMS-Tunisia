@@ -1,0 +1,108 @@
+1
+00:00:01,050 --> 00:00:02,400
+When every minute counts,
+
+2
+00:00:02,550 --> 00:00:05,475
+the closest ambulance
+isn't always the fastest.
+
+3
+00:00:06,750 --> 00:00:09,897
+Take this call.
+A cardiac arrest in La Goulette.
+
+4
+00:00:10,550 --> 00:00:13,382
+The nearest ambulance
+has to drive around a lake.
+
+5
+00:00:15,750 --> 00:00:17,700
+Another one, just a little farther,
+
+6
+00:00:17,750 --> 00:00:19,900
+gets there almost six minutes sooner.
+
+7
+00:00:20,620 --> 00:00:23,520
+SmartEMS finds that ambulance.
+
+8
+00:00:23,670 --> 00:00:27,550
+It compares driving times
+on the real streets of Greater Tunis.
+
+9
+00:00:28,200 --> 00:00:31,026
+For the dispatcher,
+it takes three simple steps.
+
+10
+00:00:31,200 --> 00:00:32,721
+Choose the emergency.
+
+11
+00:00:33,000 --> 00:00:34,127
+Find the place.
+
+12
+00:00:35,720 --> 00:00:36,720
+And send.
+
+13
+00:00:37,500 --> 00:00:39,600
+Every free ambulance is compared,
+
+14
+00:00:39,700 --> 00:00:41,708
+and the fastest one is on its way.
+
+15
+00:00:43,750 --> 00:00:46,150
+In the cab, the driver sees it right away:
+
+16
+00:00:46,350 --> 00:00:49,012
+the route, the next turn,
+and the time left.
+
+17
+00:00:49,950 --> 00:00:51,835
+Road blocked? Two taps.
+
+18
+00:00:52,850 --> 00:00:55,780
+And a new route appears,
+on both screens at once.
+
+19
+00:00:57,350 --> 00:00:58,700
+With the patient on board,
+
+20
+00:00:58,800 --> 00:01:02,674
+SmartEMS picks the hospital
+they can reach the fastest.
+
+21
+00:01:04,000 --> 00:01:05,900
+And when several calls come in together,
+
+22
+00:01:06,000 --> 00:01:08,615
+the most serious ones always go first.
+
+23
+00:01:10,050 --> 00:01:11,579
+By day, and by night.
+
+24
+00:01:14,350 --> 00:01:15,750
+SmartEMS.
+
+25
+00:01:15,850 --> 00:01:18,838
+Not just the closest ambulance.
+The fastest one.
