@@ -1,0 +1,45 @@
+<div class="app drive" data-theme="jour">
+  <main>
+
+    <section class="login">
+      <form novalidate>
+        <h1>Prise de poste</h1>
+        <fieldset class="pick"><legend>Votre ambulance</legend></fieldset>
+        <div class="code">
+          <label for="code">Code d’accès</label>
+          <input id="code" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="code-help">
+          <p class="help" id="code-help"></p>
+        </div>
+        <button class="btn blue" type="submit">Prendre le poste</button>
+      </form>
+    </section>
+
+    <section class="cab" hidden>
+      <div class="turn" hidden>
+        <span class="turn-arrow"></span>
+        <p><strong class="turn-far"></strong><span class="turn-street" dir="auto"></span></p>
+      </div>
+      <p class="news" role="alert"></p>
+      <div class="sheet">
+        <div class="goal"><p class="goal-what"></p><p class="goal-place"></p></div>
+        <dl class="figures">
+          <div><dt>Arrivée dans</dt><dd class="eta"></dd></div>
+          <div><dt>Reste</dt><dd class="left"></dd></div>
+        </dl>
+        <div class="acts">
+          <button class="btn amber report" type="button">Signaler un obstacle</button>
+          <button class="btn blue done" type="button"></button>
+        </div>
+        <button class="btn quiet out" type="button">Quitter le poste</button>
+      </div>
+    </section>
+
+    <dialog class="obstacles" aria-labelledby="obstacles-title">
+      <h2 id="obstacles-title">Qu’est-ce qui bloque devant vous ?</h2>
+      <p>Le prochain tronçon sera fermé et un autre itinéraire calculé.</p>
+      <div class="choices"></div>
+      <button class="btn quiet" type="button" data-close>Revenir à la route</button>
+    </dialog>
+    <div class="map" aria-label="Carte de conduite"></div>
+  </main>
+</div>

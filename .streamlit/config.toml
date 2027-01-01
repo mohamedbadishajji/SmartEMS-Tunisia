@@ -1,0 +1,15 @@
+[server]
+enableStaticServing = true  # sert le dossier static/ au navigateur
+
+[client]
+toolbarMode = "minimal"  # pas de bouton « Deploy » pendant le chargement
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0B4DB8"
+backgroundColor = "#F3F7FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0B1E3F"

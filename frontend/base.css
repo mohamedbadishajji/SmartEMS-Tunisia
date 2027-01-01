@@ -1,0 +1,125 @@
+/* Chaux et bleu volet de Sidi Bou Saïd ; le rouge du drapeau ne sert qu'aux urgences. */
+.app {
+  --chaux: #f3f7fc;
+  --papier: #ffffff;
+  --encre: #0b1e3f;
+  --sourdine: #4a5f82;
+  --brume: #cbd9eb;
+  --volet: #0b4db8;
+  --plaque: #0b4db8;
+  --urgence: #d6001c;
+  --urgence-fond: #e70013;
+  --ambre: #8f5600;
+  --ambre-fond: #ffe2ad;
+  --libre: #0a7044;
+  --ombre: 0 18px 40px -18px rgba(11, 40, 90, .35);
+  --sortie: cubic-bezier(.19, 1, .22, 1);
+  --bar: 64px;
+
+  color: var(--encre);
+  background: var(--chaux);
+  font: 400 16px/1.5 Archivo, "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.app[data-theme="nuit"] {
+  --chaux: #0a1833;
+  --papier: #122548;
+  --encre: #eaf1fc;
+  --sourdine: #a3b6d6;
+  --brume: #2a4270;
+  --volet: #8db8ff;
+  --plaque: #1557c6;
+  --urgence: #ff7a80;
+  --ambre: #ffc46b;
+  --ambre-fond: #4d3508;
+  --libre: #62d9a2;
+  --ombre: 0 18px 40px -18px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+.app *, .app *::before, .app *::after { box-sizing: border-box; }
+.app :where(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.app h1, .app h2, .app h3 { font-weight: 750; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.app svg { display: block; flex: none; }
+.app [hidden] { display: none !important; }
+.app :focus-visible { outline: 3px solid var(--volet); outline-offset: 3px; border-radius: 6px; }
+
+/* ---- Boutons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border: 0; border-radius: 10px;
+  font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
+  color: var(--encre); background: var(--papier); box-shadow: inset 0 0 0 1.5px var(--brume);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .12s ease-out, opacity .15s ease;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+.btn.blue { color: #fff; background: var(--plaque); box-shadow: none; }
+.btn.red { color: #fff; background: var(--urgence-fond); box-shadow: none; }
+.btn.amber { color: #2c1a00; background: #ffb938; box-shadow: none; }
+.btn.quiet { min-height: 40px; padding: 0 12px; background: none; box-shadow: none; color: var(--sourdine); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover { box-shadow: inset 0 0 0 1.5px var(--volet); }
+  .btn.blue:not(:disabled):hover { background: #083f99; box-shadow: none; }
+  .btn.red:not(:disabled):hover { background: #c20010; box-shadow: none; }
+  .btn.amber:not(:disabled):hover { background: #ffa90f; box-shadow: none; }
+  .btn.quiet:not(:disabled):hover { color: var(--encre); background: color-mix(in srgb, var(--brume) 45%, transparent); box-shadow: none; }
+}
+
+/* ---- Plaque de rue : l'adresse, comme sur les murs de Tunis ---- */
+.plate {
+  display: inline-grid; justify-items: center; max-width: 100%; padding: 9px 18px 10px;
+  color: #fff; background: var(--plaque); border-radius: 7px; text-align: center; line-height: 1.2;
+  box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 4.5px #fff;
+}
+.plate .ar { font: 600 .95em/1.5 "Noto Kufi Arabic", "Segoe UI", sans-serif; }
+.plate .fr { font-weight: 650; overflow-wrap: anywhere; }
+
+/* ---- Barre de menu ---- */
+.menubar {
+  position: fixed; z-index: 50; inset: 0 0 auto 0; height: var(--bar); padding: 0 clamp(14px, 2.4vw, 32px);
+  display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); background: var(--chaux);
+  box-shadow: 0 1px 0 var(--brume);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none;
+  font-size: 20px; font-weight: 800; font-stretch: 116%; letter-spacing: -.02em; }
+.brand svg { color: var(--urgence-fond); }
+.menu { display: flex; gap: 4px; }
+.menu a {
+  display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 7px;
+  color: var(--sourdine); text-decoration: none; font-weight: 600; transition: color .15s ease;
+}
+.menu a:hover { color: var(--encre); }
+.menu a[aria-current] { color: #fff; background: var(--plaque);
+  box-shadow: inset 0 0 0 3px var(--plaque), inset 0 0 0 4.5px #fff; }
+.menu svg { display: none; }
+.menubar .fleet { margin-left: auto; display: flex; align-items: center; gap: 9px; font-weight: 600; white-space: nowrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--libre); }
+.dot.busy { background: var(--urgence-fond); }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px;
+  color: var(--encre); background: none; cursor: pointer; transition: background-color .15s ease; }
+.icon-btn:hover { background: color-mix(in srgb, var(--brume) 45%, transparent); }
+
+/* ---- Messages ---- */
+.toast {
+  position: fixed; z-index: 60; left: 50%; bottom: 28px; width: max-content; max-width: min(92vw, 520px);
+  padding: 14px 20px; border-radius: 10px; color: #fff; background: #0b1e3f; font-weight: 550;
+  box-shadow: var(--ombre); transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  transition: transform .28s var(--sortie), opacity .2s ease-out;
+}
+.toast.on { transform: translate(-50%, 0); opacity: 1; }
+
+@media (max-width: 760px) {
+  .app { --bar: 56px; --tabs: 62px; }
+  .menubar .menu {
+    position: fixed; z-index: 50; inset: auto 0 0 0; height: var(--tabs); padding: 6px 10px; background: var(--chaux);
+    box-shadow: 0 -1px 0 var(--brume); display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .menu a { justify-content: center; padding: 0 6px; font-size: 14px; }
+  .menu svg { display: block; }
+  .toast { bottom: 82px; }
+  .fleet .wide { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation: none !important; transition: none !important; }
+}

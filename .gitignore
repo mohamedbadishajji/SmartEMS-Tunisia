@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# Téléchargements OpenStreetMap (recréés si besoin)
+cache/
+
+# Missions en cours : propres à chaque machine
+data/live.db*
+
+# Vrais codes des chauffeurs
+.streamlit/secrets.toml

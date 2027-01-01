@@ -1,0 +1,50 @@
+<div class="app dispatch" data-theme="jour">
+  <main>
+    <h1 class="sr">Régulation</h1>
+    <p class="map-info"></p>
+    <div class="switch" role="tablist" aria-label="Panneau">
+      <button type="button" role="tab" data-tab="side" aria-selected="false">Nouvelle alerte</button>
+      <button type="button" role="tab" data-tab="board" aria-selected="true">Missions</button>
+    </div>
+
+    <aside class="side" id="side" aria-label="Alertes">
+      <form class="alert" novalidate>
+        <h2>Nouvelle alerte</h2>
+        <fieldset class="types"><legend>Que se passe-t-il ?</legend></fieldset>
+        <div class="field where">
+          <label for="where">Où est le patient ?</label>
+          <div class="combo">
+            <input id="where" type="text" role="combobox" aria-expanded="false" aria-controls="places" aria-autocomplete="list" aria-describedby="where-help" autocomplete="off" placeholder="Rue ou quartier">
+            <ul id="places" role="listbox" hidden></ul>
+          </div>
+          <p class="help" id="where-help">Cherchez une rue ou cliquez sur la carte.</p>
+          <p class="chosen" hidden></p>
+        </div>
+        <button class="btn red" type="submit">Lancer l’alerte</button>
+      </form>
+      <form class="simulate">
+        <h3>Simuler une vague</h3>
+        <div class="stepper" role="group" aria-label="Nombre d’urgences">
+          <button class="icon-btn" type="button" data-step="-1" aria-label="Une urgence de moins">−</button>
+          <output>3</output>
+          <button class="icon-btn" type="button" data-step="1" aria-label="Une urgence de plus">+</button>
+          <button class="btn" type="submit">Simuler</button>
+        </div>
+        <p class="help">Des urgences au hasard, dans des quartiers différents.</p>
+      </form>
+      <button class="btn quiet reset" type="button">Réinitialiser la démonstration</button>
+    </aside>
+    <button class="icon-btn fold" type="button" aria-controls="side" aria-expanded="true" aria-label="Masquer le panneau des alertes"></button>
+
+    <section class="board" aria-label="Missions">
+      <ul class="units"></ul>
+      <h2>Missions</h2>
+      <div class="empty">
+        <p>Aucune mission pour l’instant.</p>
+        <p>Lancez une alerte ou simulez une vague : les ambulances partent toutes seules, les cas les plus graves d’abord.</p>
+      </div>
+      <ol class="missions"></ol>
+    </section>
+    <div class="map" aria-label="Carte du Grand Tunis"></div>
+  </main>
+</div>

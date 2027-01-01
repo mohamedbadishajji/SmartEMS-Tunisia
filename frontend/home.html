@@ -1,0 +1,87 @@
+<div class="app home" data-theme="jour">
+  <main>
+    <section class="stage">
+      <div class="stage-view">
+        <canvas aria-hidden="true"></canvas>
+        <div class="tags" aria-hidden="true"></div>
+        <p class="timer" aria-hidden="true"><span class="timer-value">0:00</span><span class="timer-label">depuis l’alerte</span></p>
+      </div>
+      <div class="steps">
+        <section class="step hero">
+          <div>
+            <h1>L’ambulance la plus proche n’est pas toujours la plus rapide.</h1>
+            <p>SmartEMS calcule le vrai temps de trajet de chaque ambulance du Grand Tunis, envoie la plus rapide et change d’itinéraire dès qu’une rue se ferme.</p>
+            <p class="actions">
+              <a class="btn red" data-open="dispatch" href="regulation">Ouvrir la régulation</a>
+              <a class="btn" data-open="driver" href="chauffeur">Interface chauffeur</a>
+            </p>
+          </div>
+          <p class="hint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Faites défiler pour suivre un envoi du début à la fin</p>
+        </section>
+        <section class="step">
+          <div>
+            <h2>Une alerte arrive de La Goulette</h2>
+            <p class="where"></p>
+            <p>Arrêt cardiaque, niveau 5 sur 5. À ce niveau, une ambulance part toujours et l’hôpital est prévenu.</p>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h2>Trois ambulances, trois vrais trajets</h2>
+            <p data-text="compare"></p>
+            <ol class="race"></ol>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h2 data-text="departTitle"></h2>
+            <p>Elle traverse le centre-ville vers la digue du lac. Son chauffeur voit la même carte que le régulateur.</p>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h2 data-text="blockedTitle"></h2>
+            <p>Le chauffeur signale des travaux d’un geste. Le tronçon disparaît aussitôt du calcul, pour lui et pour toutes les autres ambulances de la mission.</p>
+          </div>
+        </section>
+        <section class="step long">
+          <div>
+            <h2>Un nouvel itinéraire, sans s’arrêter</h2>
+            <p data-text="detour"></p>
+          </div>
+        </section>
+        <section class="step">
+          <div>
+            <h2 data-text="hospitalTitle"></h2>
+            <p data-text="hospital"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="desks">
+      <h2>Le régulateur décide, le chauffeur voit tout de suite</h2>
+      <p class="lead">Les deux écrans lisent les mêmes données. Ouvrez-les côte à côte : une alerte lancée à gauche apparaît à droite.</p>
+      <div class="devices">
+        <a class="device wide" data-open="dispatch" href="regulation">
+          <span class="frame"><img alt="Écran de régulation : carte 3D de Tunis, alertes à gauche, missions à droite" width="1440" height="810"></span>
+          <span class="caption"><strong>Régulation</strong><span class="now" data-now="dispatch"></span></span>
+        </a>
+        <a class="device phone" data-open="driver" href="chauffeur">
+          <span class="frame"><img alt="Écran du chauffeur : itinéraire, temps restant et bouton pour signaler un obstacle" width="390" height="780"></span>
+          <span class="caption"><strong>Chauffeur</strong><span class="now" data-now="driver"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="levels">
+      <h2>La gravité décide de l’ordre</h2>
+      <p class="lead">Quand les ambulances manquent, le niveau 5 passe avant le niveau 4, même s’il a été signalé après. L’heure de pointe allonge le temps de trajet, jamais la gravité.</p>
+      <ol></ol>
+    </section>
+  </main>
+  <footer role="contentinfo">
+    <p class="warning"><strong>Ceci est une démonstration.</strong> Pour une urgence réelle en Tunisie, appelez le SAMU au <a href="tel:190">190</a>.</p>
+    <p>Projet Humanovators 2.0, ENSIT IEEE Student Branch. Routes et hôpitaux : © contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+  </footer>
+</div>

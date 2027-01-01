@@ -1,49 +1,26 @@
-from map_loader import load_tunis_map
-from triage_scorer import calculate_triage_score
-from dispatcher import dispatch
-import json
+"""Démonstration en ligne de commande : py -3.11 main.py"""
+from datetime import datetime
 
-# Ambulances de Tunis (positions réelles des stations SAMU)
-ambulances = [
-    {"id": "AMB-01", "lat": 36.8190, "lon": 10.1658, "status": "available"},
-    {"id": "AMB-02", "lat": 36.8500, "lon": 10.1900, "status": "available"},
-    {"id": "AMB-03", "lat": 36.8000, "lon": 10.1800, "status": "available"},
-]
+from config import AMBULANCES
+from dispatcher import rank_ambulances
+from map_loader import load_tunis_map
+from router import traffic_factor
+from triage_scorer import calculate_triage_score, needs_ambulance
+
 
 def handle_alert(emergency_type, patient_lat, patient_lon):
-    print(f"\n🚨 ALERTE REÇUE : {emergency_type}")
-    
-    # Charge la carte
-    G = load_tunis_map()
-    
-    # Calcule distance approx vers centre Tunis
-    distance_km = 5  # simplifié
-    
-    # Score de triage
-    triage = calculate_triage_score(emergency_type, distance_km)
-    print(f"📊 Score triage : {triage['score']}/5 → {triage['action']}")
-    
-    # Dispatch
-    alert = {
-        "triage_score": triage["score"],
-        "patient_lat": patient_lat,
-        "patient_lon": patient_lon
-    }
-    
-    decision = dispatch(G, ambulances, alert)
-    
-    if decision["action"] == "dispatch":
-        print(f"🚑 {decision['ambulance_id']} dispatché")
-        print(f"⏱️  ETA : {decision['eta_minutes']} minutes")
-    else:
-        print(f"ℹ️  Action : {decision['action']}")
-    
-    return decision
+    triage = calculate_triage_score(emergency_type)
+    print(f"Alerte : {emergency_type}, niveau {triage['score']}/5. {triage['action']}.")
+    if not needs_ambulance(triage["score"]):
+        return None
+    fleet = [{**a, "status": "available"} for a in AMBULANCES]
+    ranked = rank_ambulances(load_tunis_map(), fleet, patient_lat, patient_lon,
+                             factor=traffic_factor(datetime.now().hour))
+    for r in ranked:
+        print(f"  {r['id']} : {r['seconds'] / 60:.1f} min ({r['km']:.1f} km à vol d'oiseau)")
+    print(f"{ranked[0]['id']} est envoyée.")
+    return ranked[0]
 
-# Test
+
 if __name__ == "__main__":
-    handle_alert(
-    emergency_type="cardiac_arrest",
-    patient_lat=36.8350,
-    patient_lon=10.1900
-)
+    handle_alert("cardiac_arrest", patient_lat=36.8157, patient_lon=10.3030)

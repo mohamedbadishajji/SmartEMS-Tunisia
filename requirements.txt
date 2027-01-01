@@ -1,0 +1,5 @@
+streamlit==1.56.0
+networkx==3.6.1
+numpy==2.4.4
+scipy==1.17.1
+osmnx==2.1.0  # seulement pour télécharger à nouveau la carte

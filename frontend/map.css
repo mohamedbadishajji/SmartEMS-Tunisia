@@ -1,0 +1,25 @@
+.app .map { position: absolute; inset: 0; }  /* plus précis que la feuille de MapLibre, chargée après */
+.map .maplibregl-canvas { outline-offset: -4px; }
+.map .maplibregl-ctrl-attrib { font-size: 12px; }
+[data-theme="nuit"] .map .maplibregl-ctrl-group, [data-theme="nuit"] .map .maplibregl-ctrl-attrib { background: var(--papier); color: var(--encre); }
+[data-theme="nuit"] .map .maplibregl-ctrl-attrib a { color: inherit; }
+[data-theme="nuit"] .map .maplibregl-ctrl-group button + button { border-color: var(--brume); }
+[data-theme="nuit"] .map .maplibregl-ctrl button span, [data-theme="nuit"] .map .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.amb { position: relative; filter: drop-shadow(0 4px 5px rgba(8, 25, 60, .4)); }
+.amb svg { transform: rotate(var(--turn, 0deg)); }
+.amb .flash { animation: flash .5s steps(2, jump-none) infinite; }
+.amb .late { animation-delay: .25s; }
+.amb.idle .flash { animation: none; opacity: .3; }
+@keyframes flash { from { opacity: 1; } to { opacity: .15; } }
+.amb-id { position: absolute; left: 50%; top: 100%; translate: -50% 2px; padding: 1px 7px; border-radius: 5px; background: #0b1e3f; color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.hospital { display: grid; justify-items: center; }
+.hospital.name-west em, .hospital.name-east em { position: absolute; top: 2px; white-space: nowrap; }
+.hospital.name-west em { right: calc(100% + 6px); }
+.hospital.name-east em { left: calc(100% + 6px); }
+.hospital span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: #0b4db8; color: #fff; font-weight: 800; box-shadow: 0 0 0 2px #fff; }
+.hospital em { margin-top: 3px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--encre); text-shadow: 0 0 3px var(--papier), 0 0 3px var(--papier), 0 0 3px var(--papier); }
+.patient { position: relative; width: 34px; height: 34px; }
+.patient span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: #e70013; color: #fff; font-weight: 800; box-shadow: 0 0 0 2.5px #fff; }
+.patient::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e70013; animation: pulse 1.8s var(--sortie) infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .5; } to { transform: scale(2.9); opacity: 0; } }
+.barrier { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #ffb938; color: #2c1a00; box-shadow: 0 0 0 2px #fff; }
